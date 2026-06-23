@@ -9,4 +9,9 @@ test('renders the application', async ({ page }) => {
   await expect(counter).toBeVisible()
   await counter.click()
   await expect(page.getByRole('button', { name: 'Count is 1' })).toBeVisible()
+
+  const reset = page.getByRole('button', { name: 'Reset' })
+  await expect(reset).toBeVisible()
+  await reset.click()
+  await expect(page.getByRole('button', { name: 'Count is 0' })).toBeVisible()
 })

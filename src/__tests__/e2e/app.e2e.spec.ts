@@ -53,5 +53,17 @@ describe('App bootstrap', () => {
       { component: 'App' },
       { nextCount: 1 },
     )
+
+    await page.getByRole('button', { name: 'Reset' }).click()
+
+    await expect
+      .element(page.getByRole('button', { name: 'Count is 0' }))
+      .toBeInTheDocument()
+
+    expect(telemetryMocks.telemetry.trackEvent).toHaveBeenCalledWith(
+      'reset_button_clicked',
+      { component: 'App' },
+      { previousCount: 1 },
+    )
   })
 })
