@@ -42,6 +42,25 @@ function App() {
         >
           Count is {count}
         </button>
+        <button
+          type="button"
+          className="counter"
+          onClick={() => {
+            const previousCount = count
+            setCount(0)
+            trackEvent(
+              'reset_button_clicked',
+              {
+                component: 'App',
+              },
+              {
+                previousCount,
+              },
+            )
+          }}
+        >
+          Reset
+        </button>
       </section>
 
       <div className="ticks"></div>
