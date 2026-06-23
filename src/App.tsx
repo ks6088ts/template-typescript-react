@@ -46,6 +46,7 @@ function App() {
           type="button"
           className="counter"
           onClick={() => {
+            const previousCount = count
             setCount(0)
             trackEvent(
               'reset_button_clicked',
@@ -53,7 +54,7 @@ function App() {
                 component: 'App',
               },
               {
-                previousCount: count,
+                previousCount,
               },
             )
           }}
